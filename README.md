@@ -1,46 +1,55 @@
-🇧🇷 Português | 🇺🇸 [English](#english)
+# STM32 Soft Starter — Partida Suave de Motor
 
-# stm32-softstarter
-
-Soft Starter para motor de indução com rampa de tensão, LCD I2C e USART. STM32F446RE.
-
-## Periféricos
-
-ADC + DMA · I2C (LCD 16×2) · TIM · USART · GPIO
-
-## Parâmetros configuráveis
-
-| Variável | Faixa | Descrição |
-|----------|-------|-----------|
-| `temp_sub` | 3–55 s | Tempo de rampa de subida |
-| `temp_des` | 3–55 s | Tempo de rampa de descida |
-
-## IDE
-
-Atollic TrueSTUDIO 9.3 / STM32CubeIDE
-Centro Tecnológico Liberato — Novo Hamburgo/RS
+🇧🇷 **Português** | 🇺🇸 [English](#english)
 
 ---
 
-<a name="english"></a>
-🇧🇷 [Português](#) | 🇺🇸 English
+## Português
 
-# stm32-softstarter
+Controlador de partida suave para motor elétrico baseado em STM32F4xx, com interface LCD I2C, ADC, DMA e USART.
 
-Soft Starter for induction motor with voltage ramp, I2C LCD, and USART. STM32F446RE.
+### O que faz
+- Controla a rampa de aceleração/desaceleração do motor via PWM
+- Lê realimentação analógica via **ADC + DMA**
+- Exibe status em **display LCD via I2C**
+- Comunica via **USART** para monitoramento externo
+- Parâmetros configuráveis: `temp_sub` (3–55 s) e `temp_des` (3–55 s)
 
-## Peripherals
+### Periféricos utilizados
+| Periférico | Função |
+|---|---|
+| ADC + DMA | Leitura de corrente/tensão |
+| I2C | Comunicação com LCD |
+| TIM | Base de tempo PWM |
+| USART | Monitoramento serial |
 
-ADC + DMA · I2C (LCD 16×2) · TIM · USART · GPIO
+### Parâmetros de controle
+- Tempo de subida (`temp_sub`): **3 a 55 segundos**
+- Tempo de descida (`temp_des`): **3 a 55 segundos**
+- Microcontrolador: STM32F4xx (Atollic TrueSTUDIO)
 
-## Configurable parameters
+---
 
-| Variable | Range | Description |
-|----------|-------|-------------|
-| `temp_sub` | 3–55 s | Ramp-up time |
-| `temp_des` | 3–55 s | Ramp-down time |
+## English
 
-## IDE
+Soft starter controller for electric motors based on STM32F4xx, with I2C LCD interface, ADC, DMA, and USART.
 
-Atollic TrueSTUDIO 9.3 / STM32CubeIDE
-Centro Tecnológico Liberato — Novo Hamburgo/RS, Brazil
+### What it does
+- Controls motor acceleration/deceleration ramp via PWM
+- Reads analog feedback via **ADC + DMA**
+- Displays status on **I2C LCD display**
+- Communicates via **USART** for external monitoring
+- Configurable parameters: `temp_sub` (3–55 s) and `temp_des` (3–55 s)
+
+### Peripherals used
+| Peripheral | Function |
+|---|---|
+| ADC + DMA | Current/voltage reading |
+| I2C | LCD communication |
+| TIM | PWM time base |
+| USART | Serial monitoring |
+
+### Control parameters
+- Ramp-up time (`temp_sub`): **3 to 55 seconds**
+- Ramp-down time (`temp_des`): **3 to 55 seconds**
+- MCU: STM32F4xx (Atollic TrueSTUDIO)
