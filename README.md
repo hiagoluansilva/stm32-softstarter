@@ -1,51 +1,46 @@
+🇧🇷 Português | 🇺🇸 [English](#english)
+
 # stm32-softstarter
 
-Soft Starter para motor de indução com controle de rampa de tensão, display LCD I2C e interface serial. Desenvolvido com STM32F446RE.
+Soft Starter para motor de indução com rampa de tensão, LCD I2C e USART. STM32F446RE.
 
-## Descrição
+## Periféricos
 
-Sistema de partida suave que controla a tensão aplicada ao motor durante a aceleração e desaceleração, reduzindo corrente de pico e estresse mecânico. Parâmetros de tempo de subida e descida são configuráveis via interface.
-
-## Hardware
-
-- Microcontrolador: STM32F446RE (Nucleo-F446RE)
-- Display: LCD 16×2 via I2C
-- Comunicação: USART serial
-
-## Periféricos utilizados
-
-| Periférico | Função |
-|------------|--------|
-| ADC + DMA | Leitura de grandezas analógicas |
-| I2C | Display LCD |
-| TIM | Geração PWM / base de tempo |
-| USART | Comunicação com IHM |
-| GPIO | Botões e sinais de controle |
+ADC + DMA · I2C (LCD 16×2) · TIM · USART · GPIO
 
 ## Parâmetros configuráveis
 
-- `temp_sub` — Tempo de subida (3–55 s)
-- `temp_des` — Tempo de descida (3–55 s)
-
-## Estrutura do projeto
-
-```
-SoftStarter_01/
-├── Src/
-│   ├── main.c
-│   ├── adc.c / dma.c / gpio.c
-│   ├── i2c.c / i2c-lcd.c
-│   ├── tim.c / usart.c
-│   └── system_stm32f4xx.c
-├── Inc/
-├── Drivers/
-└── STM32F446RE_FLASH.ld
-```
+| Variável | Faixa | Descrição |
+|----------|-------|-----------|
+| `temp_sub` | 3–55 s | Tempo de rampa de subida |
+| `temp_des` | 3–55 s | Tempo de rampa de descida |
 
 ## IDE
 
-STM32CubeIDE / Atollic TrueSTUDIO
-
-## Escola
-
+Atollic TrueSTUDIO 9.3 / STM32CubeIDE
 Centro Tecnológico Liberato — Novo Hamburgo/RS
+
+---
+
+<a name="english"></a>
+🇧🇷 [Português](#) | 🇺🇸 English
+
+# stm32-softstarter
+
+Soft Starter for induction motor with voltage ramp, I2C LCD, and USART. STM32F446RE.
+
+## Peripherals
+
+ADC + DMA · I2C (LCD 16×2) · TIM · USART · GPIO
+
+## Configurable parameters
+
+| Variable | Range | Description |
+|----------|-------|-------------|
+| `temp_sub` | 3–55 s | Ramp-up time |
+| `temp_des` | 3–55 s | Ramp-down time |
+
+## IDE
+
+Atollic TrueSTUDIO 9.3 / STM32CubeIDE
+Centro Tecnológico Liberato — Novo Hamburgo/RS, Brazil
